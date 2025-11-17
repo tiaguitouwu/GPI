@@ -1,0 +1,159 @@
+﻿<UserControl x:Class="GPI.Views.CarrerasView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:GPI.Views">
+
+    <UserControl.Resources>
+        <!-- Estilo para ComboBox con Border -->
+        <Style x:Key="ModernComboBox" TargetType="ComboBox">
+            <Setter Property="Background" Value="#F0F0F0"/>
+            <Setter Property="Foreground" Value="#333"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Width" Value="400"/>
+            <Setter Property="Margin" Value="0,5"/>
+            <Setter Property="BorderBrush" Value="#CCCCCC"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Padding" Value="10"/>
+            <Style.Triggers>
+                <Trigger Property="IsFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="#007ACC"/>
+                    <Setter Property="Background" Value="#E8F4FD"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Estilo para el TextBox con Border (más grande y sin placeholder) -->
+        <Style x:Key="ModernTextBox" TargetType="TextBox">
+            <Setter Property="Background" Value="#F0F0F0"/>
+            <Setter Property="Foreground" Value="#333"/>
+            <Setter Property="Height" Value="50"/>
+            <!-- Aumentamos la altura para hacerlo más grande -->
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Padding" Value="15"/>
+            <!-- Aumentamos el padding para más espacio interior -->
+            <Setter Property="Width" Value="400"/>
+            <!-- Aumentamos el ancho a 400px -->
+            <Setter Property="BorderBrush" Value="#CCCCCC"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Style.Triggers>
+                <Trigger Property="IsFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="#007ACC"/>
+                    <Setter Property="Background" Value="#E8F4FD"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Estilo para el Botón con Border -->
+        <Style x:Key="ModernButton" TargetType="Button">
+            <Setter Property="Background" Value="#007ACC"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Width" Value="400"/>
+            <!-- Aumentamos el ancho a 400px -->
+            <Setter Property="Margin" Value="5,0"/>
+            <Setter Property="BorderBrush" Value="#007ACC"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#005FAF"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Estilo para el DataGrid con Border -->
+        <Style x:Key="ModernDataGrid" TargetType="DataGrid">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#CCCCCC"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Foreground" Value="#333"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="RowHeight" Value="40"/>
+            <Setter Property="ColumnHeaderHeight" Value="40"/>
+            <Setter Property="Margin" Value="0,20,0,0"/>
+        </Style>
+    </UserControl.Resources>
+
+    <StackPanel Margin="20">
+
+        <!-- Título -->
+        <TextBlock Text="Carreras" FontSize="26" FontWeight="Bold" Margin="0 0 0 20" Foreground="#333"/>
+
+        <!-- ComboBox para seleccionar la facultad -->
+        <Label Content="Seleccione Facultad" FontSize="16" Margin="0 5"/>
+        <ComboBox x:Name="cbFacultad"
+          Style="{StaticResource ModernComboBox}"
+          DisplayMemberPath="Nombre"
+          SelectedValuePath="Id_Facultad"/>
+
+        <!-- Fila con TextBox y Button -->
+        <StackPanel Orientation="Horizontal" Margin="0 10 0 0">
+            <!-- Label y TextBox para nombre -->
+            <StackPanel Margin="0,5,10,0">
+                <Label Content="Nombre de la carrera" FontSize="16" Margin="0 0 0 5"/>
+                <Border BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="5">
+                    <TextBox x:Name="txtNombre" Style="{StaticResource ModernTextBox}" />
+                </Border>
+            </StackPanel>
+
+            <!-- Label y TextBox para años -->
+            <StackPanel Margin="0,5,10,0">
+                <Label Content="Años de duración" FontSize="16" Margin="0 0 0 5"/>
+                <Border BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="5">
+                    <TextBox x:Name="txtAnios" Style="{StaticResource ModernTextBox}" Width="157" />
+                </Border>
+            </StackPanel>
+
+            <!-- Botón agregar -->
+            <Border BorderBrush="#007ACC" BorderThickness="0" CornerRadius="5" Width="120" VerticalAlignment="Bottom" Padding="0,0,0,7">
+                <Button x:Name="btnAgregar" Content="Agregar" Style="{StaticResource ModernButton}" Click="Agregar_Click" HorizontalAlignment="Center" Width="120"/>
+            </Border>
+        </StackPanel>
+
+        <!-- DataGrid con Border para CornerRadius -->
+        <Border BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="5">
+            <DataGrid x:Name="dgCarreras"
+              Style="{StaticResource ModernDataGrid}"
+              AutoGenerateColumns="False"
+              CanUserAddRows="False"
+              HeadersVisibility="Column">
+
+                <DataGrid.Columns>
+
+                    <DataGridTextColumn Header="Facultad" Binding="{Binding nombrefacultad}" Width="*"/>
+                    <DataGridTextColumn Header="Carrera" Binding="{Binding nombre}" Width="*"/>
+                    <DataGridTextColumn Header="Años" Binding="{Binding duracion_anios}" Width="120"/>
+
+                    <DataGridTemplateColumn Header="Acciones" Width="200">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+
+                                    <!-- MODIFICAR -->
+                                    <Button Content="Modificar"
+                                    Width="80" Height="30" Margin="5"
+                                    Background="#FFC107" Foreground="White"
+                                    Click="Modificar_Click"/>
+
+                                    <!-- ELIMINAR -->
+                                    <Button Content="Eliminar"
+                                    Width="80" Height="30" Margin="5"
+                                    Background="#D9534F" Foreground="White"
+                                    Click="Eliminar_Click"/>
+
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                </DataGrid.Columns>
+
+            </DataGrid>
+        </Border>
+
+    </StackPanel>
+</UserControl>

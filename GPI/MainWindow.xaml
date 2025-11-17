@@ -1,0 +1,55 @@
+﻿<Window x:Class="GPI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Proyecto Académico"
+        Height="650" Width="1000"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5"
+        WindowStyle="None"
+        AllowsTransparency="True">
+
+    <Grid>
+        <!-- Columnas: Menú lateral y contenido -->
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Menú lateral -->
+        <StackPanel x:Name="MenuPanel" Background="#333" Grid.Column="0" VerticalAlignment="Stretch">
+            <!-- Logo -->
+            <Border Height="80" Background="#444" CornerRadius="15" Margin="0,0,0,20">
+                <TextBlock Text="Academico" Foreground="White" 
+                           VerticalAlignment="Center" HorizontalAlignment="Center"
+                           FontSize="24" FontWeight="Bold"/>
+            </Border>
+
+            <!-- Botones del menú -->
+            <Button Content="🏛 Facultades" Style="{StaticResource ModernMenuButton}" Click="BtnFacultades_Click"/>
+            <Button Content="🎓 Carreras" Style="{StaticResource ModernMenuButton}" Click="BtnCarreras_Click"/>
+            <Button Content="📚 Materias" Style="{StaticResource ModernMenuButton}" Click="BtnMaterias_Click"/>
+            <Button Content="🗂 Malla Curricular" Style="{StaticResource ModernMenuButton}" Click="BtnMalla_Click"/>
+            <!--<Button Content="⚙ Configuración" Style="{StaticResource ModernMenuButton}" Click="BtnConfig_Click"/>-->
+            <Button Content="❌ Salir" Style="{StaticResource ModernMenuButton}" Click="BtnSalir_Click"/>
+
+        </StackPanel>
+
+        <!-- Contenedor principal -->
+        <Grid Grid.Column="1">
+            <!-- Barra superior -->
+            <DockPanel Background="#007ACC" Height="60" LastChildFill="True" DockPanel.Dock="Top" Margin="0,0,0,10" VerticalAlignment="Top">
+                <TextBlock Text="Proyecto Gestión de Malla Curricular" Foreground="White" FontSize="22"
+                           VerticalAlignment="Center" Margin="20,0,0,0" FontWeight="Bold"/>
+
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" Margin="0,0,10,0" HorizontalAlignment="Right">
+                    <Button Content="−" Width="40" Height="40" Background="#444" Foreground="White" BorderBrush="Transparent" FontSize="20" Click="Minimizar_Click"/>
+                    <Button Content="□" Width="40" Height="40" Background="#444" Foreground="White" BorderBrush="Transparent" FontSize="20" Click="Maximizar_Click"/>
+                    <Button Content="✖" Width="40" Height="40" Background="#FF3B30" Foreground="White" BorderBrush="Transparent" FontSize="20" Click="Cerrar_Click"/>
+                </StackPanel>
+            </DockPanel>
+
+            <!-- Área de contenido -->
+            <ContentControl x:Name="MainContent" Margin="5,60,5,5"/>
+        </Grid>
+    </Grid>
+</Window>
