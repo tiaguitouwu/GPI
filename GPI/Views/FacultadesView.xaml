@@ -59,6 +59,21 @@
         <!-- Título -->
         <TextBlock Text="Facultades" FontSize="26" FontWeight="Bold" Margin="0 0 0 20" Foreground="#333"/>
 
+        <!-- Botón de información -->
+        <Button Grid.Column="1"
+            Width="16"
+            Height="16"
+            Margin="10 0 0 0"
+            Background="#007ACC"
+            Foreground="White"
+            FontWeight="Bold"
+            Content="i"
+            ToolTip="Ver tutorial"
+            Click="Info_Click"
+            BorderThickness="0"
+            Cursor="Hand" HorizontalAlignment="Right"
+            />
+
         <!-- Fila con Label y TextBox para ingresar el nombre -->
         <StackPanel Margin="0,10,0,0">
             <!-- Etiqueta para el TextBox -->
@@ -112,6 +127,6 @@
                 </DataGridTemplateColumn>
             </DataGrid.Columns>
         </DataGrid>
-        
+
     </StackPanel>
 </UserControl>

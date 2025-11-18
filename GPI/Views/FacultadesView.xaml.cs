@@ -71,7 +71,6 @@ namespace GPI.Views
             }
         }
 
-
         private void Modificar_Click(object sender, RoutedEventArgs e)
         {
             var facultad = (sender as FrameworkElement)?.DataContext as Facultad;
@@ -85,8 +84,6 @@ namespace GPI.Views
                 btnAgregar.Content = "Actualizar";
             }
         }
-
-
         private async void Eliminar_Click(object sender, RoutedEventArgs e)
         {
             var facultad = (sender as FrameworkElement)?.DataContext as Facultad;
@@ -113,6 +110,19 @@ namespace GPI.Views
                     }
                 }
             }
+        }
+        private void Info_Click(object sender, RoutedEventArgs e)
+        {
+            string mensaje =
+                "📘 TUTORIAL - Gestión de Facultades\n\n" +
+                "1️⃣ Ingrese el nombre de la facultad en el campo de texto.\n" +
+                "2️⃣ Haga clic en 'Agregar' para registrarla.\n" +
+                "3️⃣ En la lista inferior puede:\n" +
+                "   • Modificar: Cambiar el nombre de una facultad.\n" +
+                "   • Eliminar: Quitar la facultad seleccionada.\n\n" +
+                "✔ Todo se actualiza automáticamente en el sistema.";
+
+            MessageBox.Show(mensaje, "Tutorial", MessageBoxButton.OK, MessageBoxImage.Information);
         }
     }
 }

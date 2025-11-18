@@ -178,6 +178,22 @@ namespace GPI.Views
                 btnAgregar.Content = "Actualizar";
             }
         }
+        private void Info_Click(object sender, RoutedEventArgs e)
+        {
+            string mensaje =
+                "📘 TUTORIAL - Malla Curricular\n\n" +
+                "1️⃣ Seleccione la carrera para la cual desea gestionar la malla.\n" +
+                "2️⃣ Ingrese el semestre (número).\n" +
+                "3️⃣ Elija la materia desde el listado.\n" +
+                "4️⃣ Seleccione el tipo (Obligatoria o Electiva).\n" +
+                "5️⃣ Presione el botón 'Agregar' para añadir la materia a la malla.\n\n" +
+                "📋 En la tabla inferior puede:\n" +
+                "   • Modificar: Cambiar los datos de un registro.\n" +
+                "   • Eliminar: Quitar una materia de la malla.\n\n" +
+                "✔ Los cambios se guardan automáticamente según su lógica de negocio.";
+
+            MessageBox.Show(mensaje, "Tutorial", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
 
     }
 }

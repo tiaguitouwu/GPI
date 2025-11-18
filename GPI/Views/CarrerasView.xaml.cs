@@ -140,5 +140,21 @@ namespace GPI.Views
                 }
             }
         }
+        private void Info_Click(object sender, RoutedEventArgs e)
+        {
+            string mensaje =
+                "📘 TUTORIAL - Gestión de Carreras\n\n" +
+                "1️⃣ Seleccione una facultad del listado desplegable.\n" +
+                "2️⃣ Ingrese el nombre de la carrera.\n" +
+                "3️⃣ Ingrese los años de duración.\n" +
+                "4️⃣ Presione el botón 'Agregar' para registrar la carrera.\n\n" +
+                "📋 En la tabla inferior usted puede:\n" +
+                "   • Modificar: Editar los datos de la carrera.\n" +
+                "   • Eliminar: Quitar la carrera del sistema.\n\n" +
+                "✔ Los cambios se actualizan automáticamente.";
+
+            MessageBox.Show(mensaje, "Tutorial", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
     }
 }

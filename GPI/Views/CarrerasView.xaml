@@ -83,6 +83,19 @@
         <!-- Título -->
         <TextBlock Text="Carreras" FontSize="26" FontWeight="Bold" Margin="0 0 0 20" Foreground="#333"/>
 
+        <Button Grid.Column="1"
+            Width="16"
+            Height="16"
+            Margin="10 0 0 0"
+            Background="#007ACC"
+            Foreground="White"
+            FontWeight="Bold"
+            Content="i"
+            ToolTip="Ver tutorial"
+            Click="Info_Click"
+            BorderThickness="0"
+            Cursor="Hand" HorizontalAlignment="Right"/>
+
         <!-- ComboBox para seleccionar la facultad -->
         <Label Content="Seleccione Facultad" FontSize="16" Margin="0 5"/>
         <ComboBox x:Name="cbFacultad"
